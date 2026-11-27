@@ -297,7 +297,7 @@ class Collection extends BaseCollection
      * @param  \ArrayAccess|array  $items 
      * @return array
      */
-    public function getDictionary($items = null): array
+    public function getDictionary($items = null)
     {
         $items = is_null($items) ? $this->items : $items;
         
@@ -320,15 +320,5 @@ class Collection extends BaseCollection
     public function pluck($value, ?string $key = null): static
     {
         return $this->toBase()->pluck($value, $key);
-    }
-    
-    /**
-     * Get a base Support collection instance from this collection.
-     * 
-     * @return static
-     */
-    public function toBase(): static
-    {
-        return new BaseCollection($this->items);
     }
 }
