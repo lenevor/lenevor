@@ -50,7 +50,7 @@ class HigherOrderCollectionProxy
      * @param  string  $method 
      * @return void
      */
-    public function __construct(Collectable $collection, string $method)
+    public function __construct(Collectable $collection, $method)
     {
         $this->collection = $collection;
         $this->method = $method;
@@ -80,7 +80,7 @@ class HigherOrderCollectionProxy
      * @param  array  $parameters 
      * @return mixed
      */
-    public function __call(string $method, array $parameters): mixed
+    public function __call($method, $parameters)
     {
         return $this->collection->{$this->method}(function ($value) use ($method, $parameters) {
             return is_string($value)
