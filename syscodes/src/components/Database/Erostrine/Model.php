@@ -57,7 +57,7 @@ use Syscodes\Components\Support\Traits\ForwardsCalls;
 /**
  * Creates a ORM model instance.
  */
-class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToString, Jsonable, JsonSerializable, Stringable, UrlRoutable
+abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToString, Jsonable, JsonSerializable, Stringable, UrlRoutable
 {
 	use HasAttributes,
 	    HasEvents,
@@ -66,6 +66,8 @@ class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToString, Jso
 	    HidesAttributes,
 	    GuardsAttributes,
 	    ForwardsCalls;
+	/** @use HasCollection<\Syscodes\Components\Database\Erostrine\Collection<array-key, static & self>> */
+	use HasCollection;
 
 	/**
 	 * The database connection name.
@@ -150,6 +152,20 @@ class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToString, Jso
      * @var array<class-string<self>, array<class-string, mixed>>
      */
     protected static array $classAttributes = [];
+
+	/**
+     * The Eloquent collection class to use for the model.
+     *
+     * @var class-string<\Syscodes\Components\Database\Erostrine\Collection<*, *>>
+     */
+    protected static string $collectionClass = Collection::class;
+
+	/**
+     * Indicates whether relations should be automatically loaded on all models when they are accessed.
+     *
+     * @var bool
+     */
+    protected static $modelsShouldAutomaticallyEagerLoadRelationships = false;
 	
 	/**
 	 * The connection resolver instance.
@@ -778,17 +794,6 @@ class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToString, Jso
 		
 		return $instance;
 	}
-
-	/**
-	 * Create a new ORM Collection instance.
-	 * 
-	 * @param  array  $models 
-	 * @return \Syscodes\Components\Database\Erostrine\Collection
-	 */
-	public function newCollection(array $models = [])
-	{
-		return new Collection($models);
-	}
 	
 	/**
 	 * Create a new pivot model instance.
@@ -912,7 +917,7 @@ class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToString, Jso
      * 
      * @return array
 	 */
-	public function toArray(): array
+	public function toArray()
 	{
 		$attributes = array_diff_key($this->attributes, array_flip($this->hidden));
 		
@@ -1099,6 +1104,16 @@ class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToString, Jso
         $this->escapeWhenLoadingToString = $escape;
         
         return $this;
+    }
+
+	/**
+     * Determine if relationships are being automatically eager loaded when accessed.
+     *
+     * @return bool
+     */
+    public static function isAutomaticallyEagerLoadingRelationships(): bool
+    {
+        return static::$modelsShouldAutomaticallyEagerLoadRelationships;
     }
 
 	/**
