@@ -917,7 +917,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
      * 
      * @return array
 	 */
-	public function toArray()
+	public function toArray(): array
 	{
 		$attributes = array_diff_key($this->attributes, array_flip($this->hidden));
 		
