@@ -59,15 +59,6 @@ class SessionGuard implements StateGuard, SupportedBasicAuth
      * @var \Syscodes\Components\Contracts\Cookie\QueueingFactory
      */
     protected $cookie;
-    
-    /**
-     * The name of the guard. Typically "web".
-     *
-     * Corresponds to guard name in authentication configuration.
-     *
-     * @var string
-     */
-    protected $name;
 
     /**
      * The event dispatcher instance.
@@ -96,6 +87,15 @@ class SessionGuard implements StateGuard, SupportedBasicAuth
      * @var bool
      */
     protected $loggedOut = false;
+
+    /**
+     * The name of the guard. Typically "web".
+     *
+     * Corresponds to guard name in authentication configuration.
+     *
+     * @var string
+     */
+    protected $name;
 
     /**
      * Indicates if a token user retrieval has been attempted.
@@ -263,7 +263,7 @@ class SessionGuard implements StateGuard, SupportedBasicAuth
      * @param  array  $extraConditions 
      * @return \Syscodes\Components\Http\Response|null
      * 
-     * @throws \Syscodes\Components\Core\Http\Exceptions\UnauthorizedHttpException 
+     * @throws \Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException 
      */
     public function basic(string $field = 'email', array $extraConditions = [])
     {
@@ -286,7 +286,7 @@ class SessionGuard implements StateGuard, SupportedBasicAuth
      * 
      * @return \Syscodes\Components\Http\Response|null
      * 
-     * @throws \Syscodes\Components\Core\Http\Exceptions\UnauthorizedHttpException
+     * @throws \Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException
      */
     public function onceBasic(string $field = 'email', array $extraConditions = [])
     {
@@ -335,7 +335,7 @@ class SessionGuard implements StateGuard, SupportedBasicAuth
      * 
      * @return void
      * 
-     * @throws \Syscodes\Components\Core\Http\Exceptions\UnauthorizedHttpException
+     * @throws \Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException
      */
     protected function failedBasicResponse(): void
     {

@@ -23,7 +23,6 @@
 namespace Syscodes\Components\Auth\Middleware;
 
 use Closure;
-use Symfony\Component\HttpFoundation\Response;
 use Syscodes\Components\Contracts\Auth\Factory;
 
 /**
@@ -56,11 +55,11 @@ class AuthenticateWithBasicAuth
      * @param  \Closure(\Syscodes\Components\Http\Request): (\Syscodes\Components\Http\Response)  $next
      * @param  string|null  $guard
      * @param  string|null  $field
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return mixed
      * 
-     * @throws \Syscodes\Components\Core\Http\Exceptions\UnauthorizedHttpException
+     * @throws \Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException
      */
-    public function handle($request, Closure $next, $guard = null, $field = null): Response
+    public function handle($request, Closure $next, $guard = null, $field = null)
     {
         $this->auth->guard($guard)->basic($field ?: 'email');
         

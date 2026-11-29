@@ -34,7 +34,7 @@ interface SupportedBasicAuth
      * @param  array  $extraConditions 
      * @return \Syscodes\Components\Http\Response|null
      * 
-     * @throws \Syscodes\Components\Core\Http\Exceptions\UnauthorizedHttpException
+     * @throws \Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException
      */
     public function basic(string $field = 'email', array $extraConditions = []);
     
@@ -45,7 +45,7 @@ interface SupportedBasicAuth
      * @param  array  $extraConditions 
      * @return \Syscodes\Components\Http\Response|null
      * 
-     * @throws \Syscodes\Components\Core\Http\Exceptions\UnauthorizedHttpException
+     * @throws \Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException
      */
     public function onceBasic(string $field = 'email', array $extraConditions = []);
 }
