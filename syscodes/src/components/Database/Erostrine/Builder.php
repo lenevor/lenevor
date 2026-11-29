@@ -556,7 +556,11 @@ class Builder implements BuilderContract
     {
         $instance = $this->newModelInstance();
         
-        return $instance->newCollection(array_map(fn ($item) => $instance->newFromBuilder($item), $items));
+        return $instance->newCollection(array_map(function ($item) use ($instance) {
+            $model = $instance->newFromBuilder($item);
+
+            return $model;
+        }, $items));
     }
     
     /**
