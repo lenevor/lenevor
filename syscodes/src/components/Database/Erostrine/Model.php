@@ -302,7 +302,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
         $declaresTable = $reflection->hasProperty('table')
             && $reflection->getProperty('table')->getDeclaringClass()->getName() === static::class;
 
-        if (! $declaresTable && $reflection->getAttributes(Table::class) !== []) {
+        if ( ! $declaresTable && $reflection->getAttributes(Table::class) !== []) {
             $this->table = $table->name ?? null;
         } else {
             $this->table ??= $table->name ?? null;
