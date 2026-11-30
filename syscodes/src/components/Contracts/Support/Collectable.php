@@ -25,6 +25,7 @@ namespace Syscodes\Components\Contracts\Support;
 use Countable;
 use IteratorAggregate;
 use JsonSerializable;
+use Traversable;
 
 /**
  * Allows the collection of items from an array.
@@ -282,6 +283,13 @@ interface Collectable extends Arrayable, Countable, IteratorAggregate, Jsonable,
      * @return mixed
      */
     public function get($key, mixed $default = null);
+
+    /**
+     * Get an iterator for the items.
+     * 
+     * @return \ArrayIterator
+     */
+    public function getIterator(): Traversable;
 
     /**
      * Determine if an item exists in the collection by key.
