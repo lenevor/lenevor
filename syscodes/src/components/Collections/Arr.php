@@ -33,6 +33,7 @@ use Syscodes\Components\Contracts\Support\Collectable;
 use Syscodes\Components\Contracts\Support\Jsonable;
 use Syscodes\Components\Support\Traits\Macroable;
 use Traversable;
+use WeakMap;
 
 /**
  * Gets all a given array for return dot-notated key from an array.
@@ -449,8 +450,11 @@ class Arr
 	/**
 	 * Get the underlying array of items from the given argument.
 	 * 
+	 * @template TKey of array-key = array-key
+     * @template TValue = mixed
+	 * 
 	 * @param  array|Collectable|Arrayable|Traversable|Jsonable|JsonSerializable|object  $items 
-	 * @return list|array
+	 * @return ($items is WeakMap ? list<TValue> : array<TKey, TValue>)
 	 * 
 	 * @throws \InvalidArgumentException
 	 */
@@ -460,6 +464,7 @@ class Arr
 			is_array($items) => $items,
 			$items instanceof Collectable => $items->all(),
 			$items instanceof Arrayable => $items->toArray(),
+			$items instanceof WeakMap => iterator_to_array($items, false),
 			$items instanceof Traversable => iterator_to_array($items),
 			$items instanceof Jsonable => json_decode($items->toJson(), true),
 			$items instanceof JsonSerializable => (array) $items->jsonSerialize(),
