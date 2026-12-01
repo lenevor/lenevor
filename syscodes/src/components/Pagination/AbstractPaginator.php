@@ -600,7 +600,7 @@ abstract class AbstractPaginator implements ArrayAccess, IteratorAggregate, CanB
      */
     public function getIterator(): Traversable
     {
-        return new ArrayIterator($this->items);
+        return $this->items->getIterator();
     }
     
     /**
