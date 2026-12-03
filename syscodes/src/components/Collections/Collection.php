@@ -66,7 +66,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenLoadToString, Collectab
      * @param  \Syscodes\Components\Contracts\Support\Arrayable|iterable|null  $items 
      * @return $this
      */
-    protected function newInstance($items = [])
+    protected function newInstance($items = []): static
     {
         return new static($items);
     }
