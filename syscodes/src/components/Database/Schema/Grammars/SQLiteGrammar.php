@@ -178,7 +178,7 @@ class SQLiteGrammar extends Grammar
     }
 
     /** @inheritDoc */
-    public function compileChange(Dataprint $blueprint, Flowing $command): string
+    public function compileChange(Dataprint $blueprint, Flowing $command)
     {
         // Handled on table alteration...
     }
@@ -240,9 +240,9 @@ class SQLiteGrammar extends Grammar
      * 
      * @param  \Syscodes\Components\Database\Schema\Dataprint  $dataprint
      * @param  \Syscodes\Components\Support\Flowing  $command 
-     * @return string
+     * @return string|null
      */
-    public function compileForeign(Dataprint $dataprint, Flowing $command): string
+    public function compileForeign(Dataprint $dataprint, Flowing $command)
     {
         // Handled on table creation...
     }

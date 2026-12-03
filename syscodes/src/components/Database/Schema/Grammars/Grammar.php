@@ -216,7 +216,7 @@ abstract class Grammar extends BaseGrammar
      *
      * @throws \RuntimeException
      */
-    public function compileChange(Dataprint $dataprint, Flowing $command): array|string
+    public function compileChange(Dataprint $dataprint, Flowing $command)
     {
         throw new RuntimeException('This database driver does not support modifying columns.');
     }
@@ -256,7 +256,7 @@ abstract class Grammar extends BaseGrammar
      * @param  \Syscodes\Components\Support\Flowing  $command 
      * @return string
      */
-    public function compileForeign(Dataprint $dataprint, Flowing $command): string
+    public function compileForeign(Dataprint $dataprint, Flowing $command)
     {
         // We need to prepare several of the elements of the foreign key definition
         // before we can create the SQL.
