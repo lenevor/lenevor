@@ -23,7 +23,6 @@
 namespace Syscodes\Components\Cookie\Middleware;
 
 use Closure;
-use Symfony\Component\HttpFoundation\Response;
 use Syscodes\Components\Contracts\Cookie\QueueingFactory as Cookie;
 
 /**
@@ -54,9 +53,9 @@ class AddQueuedCookiesResponse
      * 
      * @param  \Syscodes\Components\Http\Request  $request
      * @param  \Closure(\Syscodes\Components\Http\Request): (\Syscodes\Components\Http\Response)  $next 
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return mixed
      */
-    public function handle($request, Closure $next): Response
+    public function handle($request, Closure $next)
     {
         $response = $next($request);
         

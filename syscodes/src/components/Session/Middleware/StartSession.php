@@ -69,9 +69,9 @@ class StartSession
      * 
      * @param  \Syscodes\Components\Http\Request  $request
      * @param  \Closure(\Syscodes\Components\Http\Request): (\Syscodes\Components\Http\Response)  $next 
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return mixed
      */
-    public function handle($request, Closure $next): Response
+    public function handle($request, Closure $next)
     {
         if ( ! $this->sessionConfigured()) {
             return $next($request);
