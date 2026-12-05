@@ -149,9 +149,9 @@ class Store implements Session
     {
         if ($data = $this->handler->read($this->getId())) {
             if ($this->serialization === 'json') {
-               $data = json_decode($this->prepareForUnserialize($data), true);
+                $data = json_decode($this->prepareForUnserialize($data), true);
             } else {
-               $data = @unserialize($this->prepareForUnserialize($data));
+                $data = @unserialize($this->prepareForUnserialize($data));
             }
             
             if ($data !== false && is_array($data)) {
@@ -168,7 +168,7 @@ class Store implements Session
      * @param  string  $data 
      * @return string
      */
-    protected function prepareForUnserialize($data): string
+    protected function prepareForUnserialize($data)
     {
         return $data;
     }
@@ -196,105 +196,23 @@ class Store implements Session
     }
 
     /**
-     * Get all of the session data.
-     * 
-     * @return array
-     */
-    public function all()
-    {
-        return $this->items;
-    }
-
-    /**
-     * Get a subset of the session data.
-     * 
-     * @param  array  $keys 
-     * @return array
-     */
-    public function only(array $keys)
-    {
-        return Arr::only($this->items, $keys);
-    }
-    
-    /**
-     * Get all the session data except for a specified array of items.
-     * 
-     * @param  array  $keys 
-     * @return array
-     */
-    public function except(array $keys)
-    {
-        return Arr::except($this->items, $keys);
-    }
-
-    /**
-     * Get the current session ID.
-     *
-     * @return string
-     */
-    public function id()
-    {
-        return $this->getId();
-    }
-
-    /**
-     * Get the current session ID.
-     * 
-     * @return string
-     */
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    /**
-     * Set the session ID.
-     * 
-     * @param  string|null  $id 
-     * @return void
-     */
-    public function setId($id)
-    {
-        $this->id = $this->isValidId($id) ? $id : $this->generateSessionId();
-    }
-    
-    /**
-     * Determine if this is a valid session ID.
-     * 
-     * @param  string  $id
-     * 
-     * @return bool
-     */
-    public function isValidId($id): bool
-    {
-        return is_string($id) && ctype_alnum($id) && strlen($id) === self::SESSION_ID_LENGTH;
-    }
-    
-    /**
-     * Get a new, random session ID.
-     * 
-     * @return string
-     */
-    protected function generateSessionId(): string
-    {
-        return Str::random(self::SESSION_ID_LENGTH);
-    }
-
-    /**
      * Save the session data to storage.
      * 
      * @return void
      */
     public function save()
-    {
+    {        
+        // Here we will see if this request hits the garbage collection lottery by hitting
+        // the odds needed to perform garbage collection on any given request.
+        
         $this->ageFlashData();
 
         $this->getErrorBagToSerialization();
-
+        
         $this->handler->write($this->getId(), $this->prepareForStorage(
             $this->serialization === 'json' ? json_encode($this->items) : serialize($this->items)
         ));
-
+        
         $this->started = false;
     }
     
@@ -327,7 +245,7 @@ class Store implements Session
      * @param  string  $data 
      * @return string
      */
-    protected function prepareForStorage($data): string
+    protected function prepareForStorage($data)
     {
         return $data;
     }
@@ -344,6 +262,38 @@ class Store implements Session
         $this->put('_flash.old', $this->get('_flash.new', []));
 
         $this->put('_flash.new', []);        
+    }
+    
+    /**
+     * Get all of the session data.
+     * 
+     * @return array
+     */
+    public function all()
+    {
+        return $this->items;
+    }
+
+    /**
+     * Get a subset of the session data.
+     * 
+     * @param  array  $keys 
+     * @return array
+     */
+    public function only(array $keys)
+    {
+        return Arr::only($this->items, $keys);
+    }
+    
+    /**
+     * Get all the session data except for a specified array of items.
+     * 
+     * @param  array  $keys 
+     * @return array
+     */
+    public function except(array $keys)
+    {
+        return Arr::except($this->items, $keys);
     }
     
     /**
@@ -370,6 +320,32 @@ class Store implements Session
     public function missing($key)
     {
         return ! $this->exists($key);
+    }
+
+    /**
+     * Checks if an a key is present and not null.
+     * 
+     * @param  string|array  $key 
+     * @return bool
+     */
+    public function has($key)
+    {
+        return (new Collection(is_array($key) ? $key : func_get_args()))->doesntContain(function ($key) {
+            return is_null($this->get($key));
+        });
+    }
+
+    /**
+     * Determine if any of the given keys are present and not null.
+     *
+     * @param  \UnitEnum|string|array  $key
+     * @return bool
+     */
+    public function hasAny($key)
+    {
+         return (new Collection(is_array($key) ? $key : func_get_args()))->contains(function ($key) {
+            return ! is_null($this->get($key));
+        });
     }
     
     /**
@@ -430,63 +406,6 @@ class Store implements Session
 
         return take($callback(), function ($value) use ($key) {
             $this->put($key, $value);
-        });
-    }
-
-    /**
-     * Get the name of the session.
-     * 
-     * @return string
-     */
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    /**
-     * Set the name of the session.
-     * 
-     * @param  string  $name 
-     * @return void
-     */
-    public function setName($name): void
-    {
-        $this->name = $name;
-    }
-    
-    /**
-     * Get the session cache instance.
-     * 
-     * @return \Syscodes\Components\Contracts\Cache\Repository
-     */
-    public function cache()
-    {
-        return Cache::store('session');
-    }
-
-    /**
-     * Checks if an a key is present and not null.
-     * 
-     * @param  string|array  $key 
-     * @return bool
-     */
-    public function has($key)
-    {
-        return (new Collection(is_array($key) ? $key : func_get_args()))->doesntContain(function ($key) {
-            return is_null($this->get($key));
-        });
-    }
-
-    /**
-     * Determine if any of the given keys are present and not null.
-     *
-     * @param  \UnitEnum|string|array  $key
-     * @return bool
-     */
-    public function hasAny($key)
-    {
-         return (new Collection(is_array($key) ? $key : func_get_args()))->contains(function ($key) {
-            return ! is_null($this->get($key));
         });
     }
 
@@ -569,28 +488,6 @@ class Store implements Session
     }
 
     /**
-     * Remove an key from the session.
-     * 
-     * @param  \UnitEnum|string  $key 
-     * @return mixed
-     */
-    public function remove($key)
-    {
-        return Arr::pull($this->items, enum_value($key));
-    }
-
-    /**
-     * Remove one or many items from the session.
-     * 
-     * @param  \UnitEnum|string|array  $keys 
-     * @return void
-     */
-    public function erase($keys)
-    {
-        Arr::erase($this->items, (new Collection((array) $keys))->map(fn ($key) => enum_value($key))->all());
-    }
-
-    /**
      * Flash a key / value pair to the session.
      * 
      * @param  \UnitEnum|string  $key
@@ -603,7 +500,7 @@ class Store implements Session
 
         $this->put($key, $value);
 
-        $this->push('_flash.new', $value);
+        $this->push('_flash.new', $key);
 
         $this->removeOldFlashData([$key]);
     }
@@ -647,11 +544,33 @@ class Store implements Session
     }
 
     /**
+     * Remove an key from the session.
+     * 
+     * @param  \UnitEnum|string  $key 
+     * @return mixed
+     */
+    public function remove($key)
+    {
+        return Arr::pull($this->items, enum_value($key));
+    }
+
+    /**
+     * Remove one or many items from the session.
+     * 
+     * @param  \UnitEnum|string|array  $keys 
+     * @return void
+     */
+    public function erase($keys)
+    {
+        Arr::erase($this->items, (new Collection((array) $keys))->map(fn ($key) => enum_value($key))->all());
+    }
+
+    /**
      * Remove all of the keys from the session.
      * 
      * @return void
      */
-    public function flush(): void
+    public function flush()
     {
         $this->items = [];
     }
@@ -673,7 +592,7 @@ class Store implements Session
      * 
      * @return string
      */
-    public function token(): string
+    public function token()
     {
         return $this->get('_token');
     }
@@ -683,18 +602,18 @@ class Store implements Session
      * 
      * @return void
      */
-    public function regenerateToken(): void
+    public function regenerateToken()
     {
         $this->put('_token', Str::random(self::SESSION_ID_LENGTH));
     }
-
+    
     /**
      * Generate a new session identifier.
      * 
      * @param  bool  $destroy 
      * @return callable
      */
-    public function regenerate($destroy = false): callable
+    public function regenerate($destroy = false)
     {
         return take($this->migrate($destroy), function () {
             $this->regenerateToken();
@@ -718,6 +637,90 @@ class Store implements Session
         $this->setId($this->generateSessionId());
 
         return true;
+    }
+
+    /**
+     * Get the name of the session.
+     * 
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * Set the name of the session.
+     * 
+     * @param  string  $name 
+     * @return void
+     */
+    public function setName($name): void
+    {
+        $this->name = $name;
+    }
+    
+    /**
+     * Get the session cache instance.
+     * 
+     * @return \Syscodes\Components\Contracts\Cache\Repository
+     */
+    public function cache()
+    {
+        return Cache::store('session');
+    }
+
+    /**
+     * Get the current session ID.
+     *
+     * @return string
+     */
+    public function id()
+    {
+        return $this->getId();
+    }
+
+    /**
+     * Get the current session ID.
+     * 
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * Set the session ID.
+     * 
+     * @param  string|null  $id 
+     * @return void
+     */
+    public function setId($id)
+    {
+        $this->id = $this->isValidId($id) ? $id : $this->generateSessionId();
+    }
+    
+    /**
+     * Determine if this is a valid session ID.
+     * 
+     * @param  string  $id
+     * 
+     * @return bool
+     */
+    public function isValidId($id): bool
+    {
+        return is_string($id) && ctype_alnum($id) && strlen($id) === self::SESSION_ID_LENGTH;
+    }
+    
+    /**
+     * Get a new, random session ID.
+     * 
+     * @return string
+     */
+    protected function generateSessionId(): string
+    {
+        return Str::random(self::SESSION_ID_LENGTH);
     }
 
     /**
@@ -815,7 +818,6 @@ class Store implements Session
     {
         return $this->handler instanceof CookieSessionHandler;
     }
-
 
     /**
      * Set the request on the handler instance.
