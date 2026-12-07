@@ -95,7 +95,7 @@ class SessionGuard implements StateGuard, SupportedBasicAuth
      *
      * @var string
      */
-    protected $name;
+    public readOnly string $name;
 
     /**
      * Indicates if a token user retrieval has been attempted.
