@@ -37,7 +37,7 @@ class RouteFileRegister
     protected $router;
 
     /**
-     * Create a new route file registrar instance.
+     * Constructor. Create a new route file registrar instance.
      *
      * @param  \Syscodes\Components\Routing\Router  $router
      * @return void
@@ -53,7 +53,7 @@ class RouteFileRegister
      * @param  string  $routes 
      * @return void
      */
-    public function register($routes): void
+    public function register($routes)
     {
         $router = $this->router;
         

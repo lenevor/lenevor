@@ -171,9 +171,9 @@ class Router implements BindingRoutable, Routable
 	 *
 	 * @param  array  $attributes
 	 * @param  \Closure|array|string  $routes
-	 * @return void
+	 * @return $this
 	 */
-	public function group(array $attributes, $routes): void
+	public function group(array $attributes, $routes)
 	{
 		foreach (Arr::wrap($routes) as $groupRoutes) {
 			$this->updateGroupStack($attributes);
@@ -182,6 +182,8 @@ class Router implements BindingRoutable, Routable
 	
 			array_pop($this->groupStack);			
 		}
+
+		return $this;
 	}
 
 	/**
@@ -190,7 +192,7 @@ class Router implements BindingRoutable, Routable
 	 * @param  array  $attributes 
 	 * @return void
 	 */
-	protected function updateGroupStack(array $attributes): void
+	protected function updateGroupStack(array $attributes)
 	{
 		if ($this->hasGroupStack()) {
 			$attributes = $this->mergeLastGroup($attributes);
@@ -206,23 +208,23 @@ class Router implements BindingRoutable, Routable
 	 * @param  bool  $existsPrefix 
 	 * @return array
 	 */
-	public function mergeLastGroup($new, bool $existsPrefix = true): array
+	public function mergeLastGroup($new, bool $existsPrefix = true)
 	{
-		return RouteGroup::mergeGroup($new, end($this->groupStack), $existsPrefix);
+		return RouteGroup::mergeGroup($new, array_last($this->groupStack), $existsPrefix);
 	}
 	
 	/**
 	 * Load the provided routes.
 	 * 
-	 * @param  \Closure|string  $callback 
+	 * @param  \Closure|string  $routes 
 	 * @return void
 	 */
-	protected function loadRoutes($callback): void
+	protected function loadRoutes($routes)
 	{
-		if ($callback instanceof Closure) {
-			$callback($this);
+		if ($routes instanceof Closure) {
+			$routes($this);
 		} else {
-			(new RouteFileRegister($this))->register($callback);
+			(new RouteFileRegister($this))->register($routes);
 		}
 	}
 

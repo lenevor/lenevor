@@ -37,7 +37,7 @@ class RouteGroup
 	 * @param  bool  $existsPrefix 
 	 * @return array
 	 */
-	public static function mergeGroup($new, $old, $existsPrefix = true): array
+	public static function mergeGroup($new, $old, $existsPrefix = true)
 	{
 		if (isset($new['domain'])) {
 			unset($old['domain']);
@@ -73,7 +73,7 @@ class RouteGroup
      * @param  array  $old
      * @return array
      */
-    protected static function formatMetadata($new, $old): array
+    protected static function formatMetadata($new, $old)
     {
         return static::mergeMetadata(
             $old['metadata'] ?? [],
@@ -88,7 +88,7 @@ class RouteGroup
      * @param  array  $new
      * @return array
      */
-    public static function mergeMetadata(array $old, array $new): array
+    public static function mergeMetadata(array $old, array $new)
     {
         foreach ($new as $key => $value) {
             if (isset($old[$key]) && static::mergableMetadata($old[$key], $value)) {
@@ -123,7 +123,7 @@ class RouteGroup
 	 * @param  array  $old 
 	 * @return string|null
 	 */
-	protected static function formatUseNamespace($new, $old): ?string
+	protected static function formatUseNamespace($new, $old)
 	{
 		if (isset($new['namespace'])) {
 			return isset($old['namespace']) && ! str_starts_with($new['namespace'], '\\')
@@ -142,7 +142,7 @@ class RouteGroup
 	 * @param  bool  $existsPrefix 
 	 * @return string|null
 	 */
-	protected static function formatUsePrefix($new, $old, bool $existsPrefix = true): string|null
+	protected static function formatUsePrefix($new, $old, $existsPrefix = true)
 	{
 		$old = $old['prefix'] ?? '';
 		
@@ -160,7 +160,7 @@ class RouteGroup
 	 * @param  array  $old 
 	 * @return array
 	 */
-	protected static function formatUseWhere($new, $old): array
+	protected static function formatUseWhere($new, $old)
 	{
 		return array_merge(
 			$old['where'] ?? [],
@@ -175,7 +175,7 @@ class RouteGroup
 	 * @param  array  $old 
 	 * @return array
 	 */
-	protected static function formatUseAs($new, $old): array
+	protected static function formatUseAs($new, $old)
 	{
 		if (isset($old['as'])) {
 			$new['as'] = $old['as'].($new['as'] ?? '');

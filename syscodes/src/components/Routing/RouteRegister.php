@@ -117,11 +117,11 @@ class RouteRegister
      * 
      * @param  string  $key
      * @param  mixed  $value 
-     * @return static
+     * @return $this
      * 
      * @throws \InvalidArgumentException
      */
-    public function attribute($key, $value): static
+    public function attribute($key, $value)
     {
         if ( ! in_array($key, $this->allowedAttributes)) {
             throw new InvalidArgumentException("Attribute [{$key}] does not exist.");
@@ -204,7 +204,7 @@ class RouteRegister
      * @param  \Closure|string  $callback 
      * @return void
      */
-    public function group($callback): void
+    public function group($callback)
     {
         $this->router->group($this->attributes, $callback);
     }
@@ -230,7 +230,7 @@ class RouteRegister
      * @param  \Closure|array|string|null  $action 
      * @return \Syscodes\Components\Routing\Route
      */
-    protected function registerRoute($method, $uri, $action = null): Route
+    protected function registerRoute($method, $uri, $action = null)
     {
         if ( ! is_array($action)) {
             $action = array_merge($this->attributes, $action ? ['uses' => $action] : []);

@@ -180,7 +180,7 @@ class RouteCollection extends BaseRouteCollection
      * @param  \Syscodes\Components\Http\Request  $request 
      * @return \Syscodes\Components\Routing\Route
      */
-    public function match(Request $request): Route
+    public function match(Request $request)
     {
         $routes = $this->get($request->getMethod());
         

@@ -46,7 +46,7 @@ class ViewErrorBag implements Countable, Stringable
      * @param  string  $key 
      * @return bool
      */
-    public function hasBag($key = 'default'): bool
+    public function hasBag($key = 'default')
     {
         return isset($this->bags[$key]);
     }
@@ -65,9 +65,9 @@ class ViewErrorBag implements Countable, Stringable
     /**
      * Get all the bags.
      * 
-     * @return array
+     * @return array<string, \Syscodes\Components\Contracts\Support\MessageBag>
      */
-    public function getBags(): array
+    public function getBags()
     {
         return $this->bags;
     }
@@ -154,7 +154,7 @@ class ViewErrorBag implements Countable, Stringable
      * 
      * @return string
      */
-    public function __toString(): string
+    public function __toString()
     {
         return (string) $this->getBag('default');
     }

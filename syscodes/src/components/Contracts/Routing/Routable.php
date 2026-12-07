@@ -126,9 +126,9 @@ interface Routable
 	 * 
 	 * @param  array  $attributes
 	 * @param  \Closure|array|string  $routes
-	 * @return void
+	 * @return $this
 	 */
-	public function group(array $attributes, $routes): void;
+	public function group(array $attributes, $routes);
 
 	/**
      * Substitute the route bindings onto the route.

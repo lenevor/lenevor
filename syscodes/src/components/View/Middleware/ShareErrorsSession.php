@@ -23,7 +23,6 @@
 namespace Syscodes\Components\View\Middleware;
 
 use Closure;
-use Symfony\Component\HttpFoundation\Response;
 use Syscodes\Components\Contracts\View\Factory as ViewFactory;
 use Syscodes\Components\Support\ViewErrorBag;
 
@@ -55,9 +54,9 @@ class ShareErrorsSession
      * 
      * @param  \Syscodes\Components\Http\Request  $request
      * @param  \Closure(\Syscodes\Components\Http\Request): (\Syscodes\Components\Http\Response)  $next 
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return mixed
      */
-    public function handle($request, Closure $next): Response
+    public function handle($request, Closure $next)
     {
         // If the current session has an "errors" variable bound to it, its value 
         // is shared with all the view instances so that error messages can be 

@@ -48,7 +48,7 @@ trait InteractsWithFlashData
      * 
      * @return void
      */
-    public function flash(): void
+    public function flash()
     {
         $this->session()->flashInput($this->input());
     }
@@ -59,7 +59,7 @@ trait InteractsWithFlashData
      * @param  array|mixed  $keys
      * @return void
      */
-    public function flashOnly($keys): void
+    public function flashOnly($keys)
     {
         $this->session()->flashInput(
             $this->only(is_array($keys) ? $keys : func_get_args())
@@ -72,7 +72,7 @@ trait InteractsWithFlashData
      * @param  array|mixed  $keys 
      * @return void
      */
-    public function flashExcept($keys): void
+    public function flashExcept($keys)
     {
         $this->session()->flashInput(
             $this->except(is_array($keys) ? $keys : func_get_args())
@@ -84,7 +84,7 @@ trait InteractsWithFlashData
      * 
      * @return void
      */
-    public function flush(): void
+    public function flush()
     {
         $this->session()->flashInput([]);
     }

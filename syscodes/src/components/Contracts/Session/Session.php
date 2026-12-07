@@ -169,7 +169,7 @@ interface Session
      * 
      * @return void
      */
-    public function flush(): void;
+    public function flush();
 
     /**
      * Flush the session data and regenerate the ID.
@@ -183,7 +183,7 @@ interface Session
      * 
      * @return string
      */
-    public function token(): string;
+    public function token();
 
     /**
      * Regenerate the CSRF token value.
@@ -198,7 +198,7 @@ interface Session
      * @param  bool  $destroy
      * @return callable
      */
-    public function regenerate($destroy = false): callable;
+    public function regenerate($destroy = false);
 
     /**
      * Generate a new session ID for the session.
