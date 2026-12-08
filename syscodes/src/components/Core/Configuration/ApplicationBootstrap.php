@@ -47,6 +47,11 @@ class ApplicationBootstrap
     protected array $pageMiddleware = [];
 
     /**
+     * Any additional routing callbacks that should be invoked while registering routes.
+     */
+    protected array $additionalRoutingCallbacks = [];
+
+    /**
      * The service provider that are marked for registration.
      * 
      * @var array
@@ -188,6 +193,10 @@ class ApplicationBootstrap
                 } else {
                     Route::middleware('web')->group($web);
                 }
+            }
+
+            foreach ($this->additionalRoutingCallbacks as $callback) {
+                $callback();
             }
             
             if (is_callable($then)) {
