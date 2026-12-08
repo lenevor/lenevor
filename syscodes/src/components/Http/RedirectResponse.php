@@ -67,7 +67,7 @@ class RedirectResponse extends BaseRedirectResponse
      * @param  mixed  $url  The URL to redirect to
      * @param  int  $status  The HTTP response status for this response  
      * @param  array  $headers  Array of HTTP headers for this response 
-     * @return static
+     * @return $this
      */
     public static function render($url = '', $status = 302, $headers = []): static
     {
@@ -79,7 +79,7 @@ class RedirectResponse extends BaseRedirectResponse
      * 
      * @param  string|array  $key
      * @param  mixed  $value 
-     * @return static
+     * @return $this
      */
     public function with($key, $value = null): static
     {
@@ -96,7 +96,7 @@ class RedirectResponse extends BaseRedirectResponse
      * Flash an array of input to the session.
      *
      * @param  array|null  $input
-     * @return static
+     * @return $this
      */
     public function withInput(?array $input = null): static
     {
@@ -131,7 +131,7 @@ class RedirectResponse extends BaseRedirectResponse
     /**
      * Flash an array of input to the session.
      *
-     * @return static
+     * @return $this
      */
     public function exceptInput()
     {
@@ -141,7 +141,7 @@ class RedirectResponse extends BaseRedirectResponse
     /**
      * Flash an array of input to the session.
      *
-     * @return static
+     * @return $this
      */
     public function onlyInput()
     {
@@ -152,7 +152,7 @@ class RedirectResponse extends BaseRedirectResponse
      * Add multiple cookies to the response.
      * 
      * @param  array  $cookies 
-     * @return static
+     * @return $this
      */
     public function withCookies(array $cookies): static
     {
@@ -168,7 +168,7 @@ class RedirectResponse extends BaseRedirectResponse
      * 
      * @param  \Syscodes\Components\Contracts\Support\MessageProvider|array|string  $provider
      * @param  string  $key 
-     * @return static
+     * @return $this
      */
     public function withErrors($provider, $key = 'default'): static
     {

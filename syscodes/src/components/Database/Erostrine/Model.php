@@ -595,7 +595,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	/**
 	 * Perform the actual delete query on this model instance.
 	 * 
-	 * @return static
+	 * @return $this
 	 */
 	protected function performDeleteOnModel(): static
 	{
@@ -663,7 +663,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	 * Set the value indicating whether the IDs are incrementing.
 	 * 
 	 * @param  bool  $value
-	 * @return static
+	 * @return $this
 	 */
 	public function setIncrementing($value): static
 	{
@@ -726,7 +726,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	 * Fill the model with an array of attributes.
 	 * 
 	 * @param  array  $attributes 
-	 * @return static
+	 * @return $this
 	 * 
 	 * @throws \Syscodes\Components\Database\Erostrine\Exceptions\MassAssignmentException
 	 */
@@ -754,7 +754,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	 * Fill the model with an array of attributes. Force mass assignment.
 	 * 
 	 * @param  array  $attributes
-	 * @return static
+	 * @return $this
 	 */
 	public function forceFill(array $attributes): static
 	{
@@ -766,7 +766,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	 * 
 	 * @param  array  $attributes
 	 * @param  bool  $exists 
-	 * @return static
+	 * @return $this
 	 */
 	public function newInstance($attributes = [], $exists = false): static
 	{
@@ -784,7 +784,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	 * 
 	 * @param  array  $attributes
 	 * @param  string|null  $connection 
-	 * @return static
+	 * @return $this
 	 */
 	public function newFromBuilder($attributes = [], $connection = null): static
 	{
@@ -860,7 +860,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	 * Set the number of models to return per page.
 	 * 
 	 * @param  int  $perPage 
-	 * @return static
+	 * @return $this
 	 */
 	public function setPerPage(int $perPage): static
 	{
@@ -883,7 +883,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
      * Set the data type for the primary key.
      *
      * @param  string  $type 
-     * @return static
+     * @return $this
      */
     public function setKeyType($type): static
     {
@@ -1010,7 +1010,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
 	 * Set the connection associated with the model.
 	 * 
 	 * @param  string  $name 
-	 * @return static
+	 * @return $this
 	 */
 	public function setConnection($name): static
 	{
@@ -1059,7 +1059,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
      *
      * @throws \Syscodes\Components\Database\Erostrine\Exceptions\JsonEncodingException
      */
-    public function toJson($options = 0): string
+    public function toJson($options = 0)
     {
         try {
             $json = json_encode($this->jsonSerialize(), $options | JSON_THROW_ON_ERROR);
@@ -1078,7 +1078,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
      *
      * @throws \Syscodes\Components\Database\Erostrine\Exceptions\JsonEncodingException
      */
-    public function toPrettyJson(int $options = 0): string
+    public function toPrettyJson(int $options = 0)
     {
         return $this->toJson(JSON_PRETTY_PRINT | $options);
     }
@@ -1097,7 +1097,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenLoadToSt
      * Indicate that the model's string representation should be escaped when __toString is invoked.
      * 
      * @param  bool  $escape 
-     * @return static
+     * @return $this
      */
     public function escapeWhenLoadingToString($escape = true): static
     {

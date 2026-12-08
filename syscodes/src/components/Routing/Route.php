@@ -123,7 +123,7 @@ class Route
 	 * 
 	 * @var bool
 	 */
-	protected $fallback = false;
+	public $fallback = false;
 
 	/**
 	 * Variable of HTTP method.
@@ -430,7 +430,7 @@ class Route
 	 * Set the URI that the route responds to.
 	 *
 	 * @param  string|null  $uri
-	 * @return static
+	 * @return $this
 	 *
 	 * @throws  \InvalidArgumentException
 	 */
@@ -464,7 +464,7 @@ class Route
 	 * Add a prefix to the route URI.
 	 * 
 	 * @param  string  $prefix
-	 * @return static
+	 * @return $this
 	 */
 	public function prefix($prefix): static
 	{
@@ -526,7 +526,7 @@ class Route
 	 * Set the name.
 	 *
 	 * @param  string  $name
-	 * @return static
+	 * @return $this
 	 */
 	public function name($name): static
 	{
@@ -560,7 +560,7 @@ class Route
      * Set the handler for the route.
      *
      * @param  \Closure|array|string  $action
-     * @return static
+     * @return $this
      */
     public function uses($action): static
     {
@@ -598,7 +598,7 @@ class Route
 	 * 
 	 * @param  string  $key
 	 * @param  mixed   $value 
-	 * @return static
+	 * @return $this
 	 */
 	public function defaults($key, $value): static
 	{
@@ -611,7 +611,7 @@ class Route
 	 * Set a default values for the route.
 	 * 
 	 * @param  array  $defaults 
-	 * @return static
+	 * @return $this
 	 */
 	public function setDefaults(array $defaults): static
 	{
@@ -623,7 +623,7 @@ class Route
 	/**
 	 * Set the flag of fallback mode on the route.
 	 * 
-	 * @return static
+	 * @return $this
 	 */
 	public function fallback(): static
 	{
@@ -636,7 +636,7 @@ class Route
 	 * Set the facllback value.
 	 * 
 	 * @param  bool  $fallback 
-	 * @return static
+	 * @return $this
 	 */
 	public function setFallback(bool $fallback): static
 	{
@@ -650,7 +650,7 @@ class Route
 	 *
 	 * @param  array|string  $name
 	 * @param  string|null  $expression
-	 * @return static
+	 * @return $this
 	 */
 	public function where($name, $expression = null): static
 	{
@@ -677,7 +677,7 @@ class Route
      * Set a list of regular expression requirements on the route.
      *
      * @param  array  $wheres 
-     * @return static
+     * @return $this
      */
     public function setWheres(array $wheres): static
     {
@@ -703,7 +703,7 @@ class Route
 	 * Bind the route to a given request for execution.
 	 * 
 	 * @param  \Syscodes\Components\Http\Request  $request 
-	 * @return static
+	 * @return $this
 	 */
 	public function bind(Request $request): static
 	{
@@ -1063,7 +1063,7 @@ class Route
      *
      * @param  \UnitEnum|string  $ability
      * @param  array|string  $models
-     * @return static
+     * @return $this
      */
     public function can($ability, $models = []): static
     {
@@ -1244,7 +1244,7 @@ class Route
      * Set the router instance on the route.
      *
      * @param  \Syscodes\Components\Routing\Router  $router
-     * @return static
+     * @return $this
      */
     public function setRouter(Router $router): static
     {
@@ -1257,7 +1257,7 @@ class Route
 	 * Set the container instance on the route.
 	 * 
 	 * @param  \Syscodes\Components\Container\Container  $container 
-	 * @return static
+	 * @return $this
 	 */
 	public function setContainer(Container $container): static
 	{

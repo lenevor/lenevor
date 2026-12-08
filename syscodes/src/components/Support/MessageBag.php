@@ -152,13 +152,7 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
         
         $keys = is_array($key) ? $key : func_get_args();
         
-        foreach ($keys as $k) {
-            if ($this->first($k) === '') {
-                return false;
-            }
-        }
-        
-        return true;
+        return array_all($keys, fn ($key) => $this->first($key) !== '');
     }
 
     /**
@@ -175,13 +169,7 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
 
         $keys = is_array($keys) ? $keys : func_get_args();
 
-        foreach ($keys as $key) {
-            if ($this->has($key)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($keys, fn ($key) => $this->has($key));
     }
 
     /**
@@ -449,7 +437,7 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
      * @param  int  $options 
      * @return string
      */
-    public function toJson($options = 0): string
+    public function toJson($options = 0)
     {
         return json_encode($this->jsonSerialize(), $options);
     }
@@ -460,7 +448,7 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
      * @param  int  $options
      * @return string
      */
-    public function toPrettyJson(int $options = 0): string
+    public function toPrettyJson(int $options = 0)
     {
         return $this->toJson(JSON_PRETTY_PRINT | $options);
     }
@@ -472,7 +460,7 @@ class MessageBag implements Jsonable, JsonSerializable, MessageBagContract, Mess
      *
      * @return string
      */
-    public function __toString(): string
+    public function __toString()
     {
         return $this->toJson();
     }    

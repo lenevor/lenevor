@@ -128,7 +128,7 @@ class Builder implements BuilderContract
      * Add a where clause on the primary key to the query.
      * 
      * @param  mixed  $id 
-     * @return static
+     * @return $this
      */
     public function whereClauseKey($id): static
     {
@@ -162,7 +162,7 @@ class Builder implements BuilderContract
      * @param  mixed  $operator
      * @param  mixed  $value
      * @param  string  $boolean 
-     * @return static
+     * @return $this
      */
     public function where($column, $operator = null, $value = null, $boolean = 'and'): static
     {
@@ -200,7 +200,7 @@ class Builder implements BuilderContract
      * @param  mixed  $operator
      * @param  mixed  $value
      * @param  string  $boolean 
-     * @return static
+     * @return $this
      */
     public function whereNot($column, $operator = null, $value = null, $boolean = 'and'): static
     {
@@ -213,7 +213,7 @@ class Builder implements BuilderContract
      * @param  \Closure|array|string|\Syscodes\Components\Database\Query\Expression  $column
      * @param  mixed  $operator
      * @param  mixed  $value 
-     * @return static
+     * @return $this
      */
     public function orWhereNot($column, $operator = null, $value = null): static
     {
@@ -680,7 +680,7 @@ class Builder implements BuilderContract
      * 
      * @param  string|array  $relations
      * @param  string|\Closure|null  $callback 
-     * @return static
+     * @return $this
      */
     public function with($relations, $callback = null): static
     {
@@ -693,6 +693,34 @@ class Builder implements BuilderContract
         $this->eagerLoad = array_merge($this->eagerLoad, $eagers);
 
         return $this;
+    }
+
+    /**
+     * Prevent the specified relations from being eager loaded.
+     *
+     * @param  mixed  $relations
+     * @return $this
+     */
+    public function without($relations): static
+    {
+        $this->eagerLoad = array_diff_key($this->eagerLoad, array_flip(
+            is_string($relations) ? func_get_args() : $relations
+        ));
+
+        return $this;
+    }
+
+    /**
+     * Set the relationships that should be eager loaded while removing any previously added eager loading specifications.
+     *
+     * @param  array<array-key, array|(\Closure(\Syscodes\Components\Database\Erostrine\Relations\Relation<*,*,*>): mixed)|string>|string  $relations
+     * @return $this
+     */
+    public function withOnly($relations): static
+    {
+        $this->eagerLoad = [];
+
+        return $this->with($relations);
     }
 
     /**
@@ -785,7 +813,7 @@ class Builder implements BuilderContract
     /**
      * Apply the scopes to the Erostrine builder instance and return it.
      * 
-     * @return static
+     * @return $this
      */
     public function applyScopes()
     {
@@ -808,7 +836,7 @@ class Builder implements BuilderContract
      * Set the query builder instance.
      * 
      * @param  \Syscodes\Components\Database\Query\Builder  $builder 
-     * @return static
+     * @return $this
      */
     public function setQuery($builder): static
     {
@@ -841,7 +869,7 @@ class Builder implements BuilderContract
      * Set the relationships being eagerly loaded.
      *
      * @param  array  $eagerLoad 
-     * @return static
+     * @return $this
      */
     public function setEagerLoads(array $eagerLoad): static
     {
@@ -864,7 +892,7 @@ class Builder implements BuilderContract
      * Set the model instance.
      * 
      * @param  \Syscodes\Components\Database\Erostrine\Model  $model 
-     * @return static
+     * @return $this
      */
     public function setModel(Model $model): static
     {
@@ -879,7 +907,7 @@ class Builder implements BuilderContract
      * Set a master relation instance.
      * 
      * @param  \Syscodes\Components\Database\Erostrine\Relations\Relation  $relation 
-     * @return static
+     * @return $this
      */
     public function setRelation(Relation $relation): static
     {
