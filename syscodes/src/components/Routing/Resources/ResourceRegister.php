@@ -131,8 +131,21 @@ class ResourceRegister
         $methods = $this->getResourceMethods($this->resourceDefaults, $options);
 
         foreach ($methods as $method) {
+            $optionsForMethod = $options;
+
+            if (isset($optionsForMethod['middleware_for'][$method])) {
+                $optionsForMethod['middleware'] = $optionsForMethod['middleware_for'][$method];
+            }
+
+            if (isset($optionsForMethod['excluded_middleware_for'][$method])) {
+                $optionsForMethod['excluded_middleware'] = Router::uniqueMiddleware(array_merge(
+                    $optionsForMethod['excluded_middleware'] ?? [],
+                    $optionsForMethod['excluded_middleware_for'][$method]
+                ));
+            }
+
             $route = $this->{'addResource'.ucfirst($method)}(
-                $name, $base, $controller, $options
+                $name, $base, $controller, $optionsForMethod
             );
 
             if (isset($options['bindingFields'])) {
