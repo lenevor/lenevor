@@ -72,7 +72,7 @@ abstract class BaseRouteCollection implements Countable, IteratorAggregate
     protected function getMatchedRoutes(array $routes, Request $request, bool $method = true)
     {
         foreach ($routes as $route) {
-            if ( ! $route->fallback()) {
+            if ($route->isFallback) {
                 continue;
             }
 
