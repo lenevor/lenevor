@@ -22,8 +22,8 @@
 
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Cookie;
-use Syscodes\Bundles\WebResourceBundle\Autoloader\Autoload;
-use Syscodes\Bundles\WebResourceBundle\Autoloader\Autoloader;
+use Syscodes\Bundle\WebResourceBundle\Autoloader\Autoload;
+use Syscodes\Bundle\WebResourceBundle\Autoloader\Autoloader;
 use Syscodes\Components\Cookie\CookieManager;
 use Syscodes\Components\Contracts\Auth\Access\Gate;
 use Syscodes\Components\Contracts\Auth\Factory as AuthFactory;
@@ -148,7 +148,7 @@ if ( ! function_exists('autoloader')) {
     /**
      * Get Autoloader class instance with initialized to autoload.
      * 
-     * @return \Syscodes\Bundles\WebResourceBundle\Autoloader\Autoloader
+     * @return \Syscodes\Bundle\WebResourceBundle\Autoloader\Autoloader
      */
     function autoloader()
     {
