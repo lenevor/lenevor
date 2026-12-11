@@ -834,7 +834,6 @@ return [
     'Syscodes\\Components\\Validation\\FilterEmailValidation' => SYS_PATH.'src/components/Validation/FilterEmailValidation.php',
     'Syscodes\\Components\\Validation\\InvokableValidationRule' => SYS_PATH.'src/components/Validation/InvokableValidationRule.php',
     'Syscodes\\Components\\Validation\\PresenceVerifierInterface' => SYS_PATH.'src/components/Validation/PresenceVerifierInterface.php',
-    'Syscodes\\Components\\Validation\\Rules' => SYS_PATH.'src/components/Validation/Rules.php',
     'Syscodes\\Components\\Validation\\ValidationData' => SYS_PATH.'src/components/Validation/ValidationData.php',
     'Syscodes\\Components\\Validation\\ValidationRuleParser' => SYS_PATH.'src/components/Validation/ValidationRuleParser.php',
     'Syscodes\\Components\\Validation\\ValidationServiceProvider' => SYS_PATH.'src/components/Validation/ValidationServiceProvider.php',
