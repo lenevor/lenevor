@@ -1,8 +1,8 @@
-<@extends('layouts.app')
+<&extends('layouts.app')
 
-<@section('title', __('view.welcomeTo').config('app.name'))
+<&section('title', __('view.welcomeTo').config('app.name'))
 
-<@section('content')
+<&section('content')
 	<div class="content">
 		<div class="container">
 			<div class="status">
@@ -44,4 +44,4 @@
 			</div>
 		</div>
 	</div>
-<@stop
+<&stop
