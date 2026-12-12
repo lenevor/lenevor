@@ -52,9 +52,9 @@ class Unique implements Stringable
      *
      * @param  mixed  $id
      * @param  string|null  $idColumn
-     * @return static
+     * @return $this
      */
-    public function ignore($id, $idColumn = null): static
+    public function ignore($id, $idColumn = null)
     {
         if ($id instanceof Model) {
             return $this->ignoreModel($id, $idColumn);
@@ -71,9 +71,9 @@ class Unique implements Stringable
      *
      * @param  \Syscodes\Components\Database\Erostrine\Model  $model
      * @param  string|null  $idColumn
-     * @return static
+     * @return $this
      */
-    public function ignoreModel($model, $idColumn = null): static
+    public function ignoreModel($model, $idColumn = null)
     {
         $this->idColumn = $idColumn ?? $model->getKeyName();
         $this->ignore = $model->{$this->idColumn};
