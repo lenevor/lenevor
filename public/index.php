@@ -28,8 +28,8 @@ define('LENEVOR_START', microtime(true));
 $paths = require __DIR__.'/../config/paths.php';
 
 //Register bootstrap from web resource bundle...
-if (file_exists($paths['path.sys'].'/src/bundles/WebResourceBundle/Bootstrap/bootstrap.php'))
-    require $paths['path.sys'].'/src/bundles/WebResourceBundle/Bootstrap/bootstrap.php';
+if (file_exists($paths['path.sys'].'/src/bundle/WebResourceBundle/Bootstrap/bootstrap.php'))
+    require $paths['path.sys'].'/src/bundle/WebResourceBundle/Bootstrap/bootstrap.php';
 
 // Bootstrap the application Lenevor and handle the request...
 /** @var Application $app */ 
