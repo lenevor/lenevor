@@ -32,6 +32,7 @@ return [
     'Syscodes\\Components\\Auth\\Events\\Authenticated' => SYS_PATH.'src/components/Auth/Events/Authenticated.php',
     'Syscodes\\Components\\Auth\\Events\\CurrentDeviceLogout' => SYS_PATH.'src/components/Auth/Events/CurrentDeviceLogout.php',
     'Syscodes\\Components\\Auth\\Events\\Failed' => SYS_PATH.'src/components/Auth/Events/Failed.php',
+    'Syscodes\\Components\\Auth\\Events\\Lockout' => SYS_PATH.'src/components/Auth/Events/Lockout.php',
     'Syscodes\\Components\\Auth\\Events\\Login' => SYS_PATH.'src/components/Auth/Events/Login.php',
     'Syscodes\\Components\\Auth\\Events\\Logout' => SYS_PATH.'src/components/Auth/Events/Logout.php',
     'Syscodes\\Components\\Auth\\Events\\OtherDeviceLogout' => SYS_PATH.'src/components/Auth/Events/OtherDeviceLogout.php',
