@@ -695,9 +695,7 @@ class Container implements ArrayAccess, ContainerContract
 
         $this->across[] = $parameters;
         
-        if (is_null($value)) {
-            $value = $this->getValue($id);
-        }
+        $value ??= $this->getValue($id);
 
         $object = ($this->isBuildable($value, $id))
             ? $this->build($value)
@@ -709,7 +707,7 @@ class Container implements ArrayAccess, ContainerContract
             $object = $extenders($object, $this);
         }
 
-        if ($this->isShared($id)) {
+        if ($this->isShared($id) && ! $needsContextualBuild) {
             $this->instances[$id] = $object;
         }
         
@@ -829,6 +827,10 @@ class Container implements ArrayAccess, ContainerContract
      */
     protected function getContextualValue($id)
     {
+        if ($this->contextual === []) {
+            return null;
+        }
+        
         if ( ! is_null($binding = $this->findInContextualBindings($id))) {
             return $binding;
         }
