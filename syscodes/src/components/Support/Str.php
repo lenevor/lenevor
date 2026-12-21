@@ -29,6 +29,7 @@ use Ramsey\Uuid\UuidFactory;
 use Ramsey\Uuid\Exception\InvalidUuidStringException;
 use Ramsey\Uuid\Rfc4122\FieldsInterface;
 use Symfony\Component\Uid\Ulid;
+use voku\helper\ASCII;
 
 /**
  * Allows convert a string in diferentes modes of text presentation, either, 
@@ -93,13 +94,14 @@ class Str
 
     /**
      * Transliterate a UTF-8 value to ASCII.
-     * 
-     * @param  string  $value 
+     *
+     * @param  string  $value
+     * @param  string  $language
      * @return string
      */
-    public static function ascii($value): string
+    public static function ascii($value, $language = 'en'): string
     {
-        return str_replace('/[^\x20-\x7E]/u', '', $value);
+        return ASCII::to_ascii((string) $value, $language, replace_single_chars_only: false);
     }
     
     /**
@@ -596,7 +598,7 @@ class Str
      */
     public static function isUuid($value, $version = null): bool
     {
-        if (! is_string($value)) {
+        if ( ! is_string($value)) {
             return false;
         }
 
@@ -614,7 +616,7 @@ class Str
 
         $fields = $factoryUuid->getFields();
 
-        if (! ($fields instanceof FieldsInterface)) {
+        if ( ! ($fields instanceof FieldsInterface)) {
             return false;
         }
 
@@ -639,7 +641,7 @@ class Str
      */
     public static function isUlid($value): bool
     {
-        if (! is_string($value)) {
+        if ( ! is_string($value)) {
             return false;
         }
 
@@ -1217,6 +1219,19 @@ class Str
     public static function toBase64($string): string
     {
         return base64_encode($string);
+    }
+
+    /**
+     * Transliterate a string to its closest ASCII representation.
+     *
+     * @param  string  $string
+     * @param  string|null  $unknown
+     * @param  bool|null  $strict
+     * @return string
+     */
+    public static function transliterate($string, $unknown = '?', $strict = false): string
+    {
+        return ASCII::to_transliterate((string) $string, $unknown, $strict);
     }
 
     /**
