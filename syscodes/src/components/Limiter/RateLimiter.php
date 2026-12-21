@@ -67,7 +67,7 @@ class RateLimiter
      * 
      * @param  \BackedEnum|\UnitEnum|string  $name
      * @param  \Closure  $callback 
-     * @return static
+     * @return $this
      */
     public function register($name, Closure $callback): static
     {
@@ -168,7 +168,7 @@ class RateLimiter
      * @param  \DateTimeInterface|\DateInterval|int  $decaySeconds 
      * @return int
      */
-    public function hit($key, $decaySeconds = 60): int
+    public function hit($key, $decaySeconds = 60)
     {
         return $this->increment($key, $decaySeconds);
     }
@@ -181,7 +181,7 @@ class RateLimiter
      * @param  int  $amount 
      * @return int
      */
-    public function increment($key, $decaySeconds = 60, $amount = 1): int
+    public function increment($key, $decaySeconds = 60, $amount = 1)
     {
         $key = $this->cleanRateLimiterKey($key);
         
@@ -193,8 +193,8 @@ class RateLimiter
         
         $hits = (int) $this->cache->increment($key, $amount);
         
-        if ( ! $added && $hits == 1) {
-            $this->cache->put($key, 1, $decaySeconds);
+        if ( ! $added && $hits == $amount) {
+            $this->cache->put($key, $amount, $decaySeconds);
         }
         
         return $hits;
@@ -208,7 +208,7 @@ class RateLimiter
      * @param  int  $amount 
      * @return int
      */
-    public function decrement($key, $decaySeconds = 60, $amount = 1): int
+    public function decrement($key, $decaySeconds = 60, $amount = 1)
     {
         return $this->increment($key, $decaySeconds, $amount * -1);
     }
@@ -220,7 +220,7 @@ class RateLimiter
      * @param  int  $maxAttempts 
      * @return int
      */
-    public function retriesLeft($key, $maxAttempts): int
+    public function retriesLeft($key, $maxAttempts)
     {
         return $this->remaining($key, $maxAttempts);
     }
@@ -232,7 +232,7 @@ class RateLimiter
      * @param  int  $maxAttempts 
      * @return int
      */
-    public function remaining($key, $maxAttempts): int
+    public function remaining($key, $maxAttempts)
     {
         $key = $this->cleanRateLimiterKey($key);
         
@@ -260,7 +260,7 @@ class RateLimiter
      * @param  string  $key 
      * @return void
      */
-    public function clear($key): void
+    public function clear($key)
     {
         $key = $this->cleanRateLimiterKey($key);
         
@@ -288,7 +288,7 @@ class RateLimiter
      * @param  string  $key 
      * @return int
      */
-    public function availableIn($key): int
+    public function availableIn($key)
     {
         $key = $this->cleanRateLimiterKey($key);
         
@@ -301,7 +301,7 @@ class RateLimiter
      * @param  string  $key 
      * @return string
      */
-    public function cleanRateLimiterKey($key): string
+    public function cleanRateLimiterKey($key)
     {
         return preg_replace('/&([a-z])[a-z]+;/i', '$1', htmlentities($key));
     }
