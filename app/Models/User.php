@@ -50,5 +50,6 @@ class User extends Authentication
      */
     protected $hidden = [
         'password',
+        'remember_token',
     ];
 }
