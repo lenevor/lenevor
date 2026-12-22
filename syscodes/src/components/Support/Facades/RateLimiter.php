@@ -40,7 +40,7 @@ namespace Syscodes\Components\Support\Facades;
  * @method static int availableIn(string $key)
  * @method static string cleanRateLimiterKey(string $key)
  * 
- * @see \Syscodes\Components\ThrottleLimiter\ThrottleLimiter
+ * @see \Syscodes\Components\Limiter\RateLimiter
  */
 class RateLimiter extends Facade
 {

@@ -41,6 +41,8 @@ namespace Syscodes\Components\Support\Facades;
  * @method static bool viaRemember()
  * @method static int|string|null id()
  * @method static void login(\Syscodes\Components\Contracts\Auth\Authenticatable $user, bool $remember = false)
+ * @method static \Syscodes\Components\Contracts\Auth\UserProvider getProvider()
+ * @method static void setProvider(\Syscodes\Components\Contracts\Auth\UserProvider $provider)
  * @method static void logout()
  * @method static void setUser(\Syscodes\Components\Contracts\Auth\Authenticatable $user)
  * @method static void shouldUse(string $name);
