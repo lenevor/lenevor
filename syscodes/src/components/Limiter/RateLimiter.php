@@ -69,7 +69,7 @@ class RateLimiter
      * @param  \Closure  $callback 
      * @return $this
      */
-    public function register($name, Closure $callback): static
+    public function register($name, Closure $callback)
     {
         $resolvedName = $this->resolveLimiterName($name);
         
@@ -136,7 +136,7 @@ class RateLimiter
             $result = true;
         }
         
-        return take($result, function () use ($key, $decaySeconds) {
+        return take($result, function () use ($key, $decaySeconds): void {
             $this->hit($key, $decaySeconds);
         });
     }
