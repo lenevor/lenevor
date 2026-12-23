@@ -253,7 +253,8 @@ class ApplicationBootstrap
     {
         $this->app->afterResolving(HttpKernel::class, function ($kernel) use ($callback) {
             $middleware = (new MiddlewareBootstrap)
-                ->redirectGuestsTo(fn () => route('login'));
+                // If not that authenticated, return in the login view.
+                ->redirectGuestsTo(fn () => route('login')); 
             
             if ( ! is_null($callback)) {
                 $callback($middleware);
