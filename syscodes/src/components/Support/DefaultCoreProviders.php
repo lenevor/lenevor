@@ -54,7 +54,6 @@ class DefaultCoreProviders
             \Syscodes\Components\Events\EventServiceProvider::class,
             \Syscodes\Components\Filesystem\FilesystemServiceProvider::class,
             \Syscodes\Components\Hashing\HashServiceProvider::class,
-            \Syscodes\Components\Limiter\RateLimiterServiceProvider::class,
             \Syscodes\Components\Pagination\PaginationServiceProvider::class,
             \Syscodes\Components\Pipeline\PipelineServiceProvider::class,
             \Syscodes\Components\Session\SessionServiceProvider::class,
