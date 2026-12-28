@@ -89,9 +89,9 @@ class ValidationException extends Exception
      * @param  array  $messages
      * @return static
      */
-    public static function withMessages(array $messages): static
+    public static function withMessages(array $messages)
     {
-        return new static(take(ValidatorFacade::make([], []), function ($validator) use ($messages) {
+        return new static(take(ValidatorFacade::make([], []), function ($validator) use ($messages): void {
             foreach ($messages as $key => $value) {
                 foreach (Arr::wrap($value) as $message) {
                     $validator->errors()->add($key, $message);

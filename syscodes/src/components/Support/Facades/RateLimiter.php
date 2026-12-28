@@ -25,7 +25,7 @@ namespace Syscodes\Components\Support\Facades;
 /**
  * Initialize the RateLimiter class facade.
  * 
- * @method static \Syscodes\Components\Limiter\RateLimiter register(\BackedEnum|\UnitEnum|string $name, \Closure $callback)
+ * @method static \Syscodes\Components\Cache\RateLimiter register(\BackedEnum|\UnitEnum|string $name, \Closure $callback)
  * @method static \Closure|null limiter(\BackedEnum|\UnitEnum|string $name)
  * @method static mixed attempt(string $key, int $maxAttempts, \Closure $callback, \DateTimeInterface|\DateInterval|int $decaySeconds = 60)
  * @method static bool tooManyAttempts(string $key, int $maxAttempts)
@@ -40,7 +40,7 @@ namespace Syscodes\Components\Support\Facades;
  * @method static int availableIn(string $key)
  * @method static string cleanRateLimiterKey(string $key)
  * 
- * @see \Syscodes\Components\Limiter\RateLimiter
+ * @see \Syscodes\Components\Cache\RateLimiter
  */
 class RateLimiter extends Facade
 {
@@ -53,6 +53,6 @@ class RateLimiter extends Facade
      */
     protected static function getFacadeAccessor(): string
     {
-        return \Syscodes\Components\Limiter\RateLimiter::class;
+        return \Syscodes\Components\Cache\RateLimiter::class;
     }
 }
