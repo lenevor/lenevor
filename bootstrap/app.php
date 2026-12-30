@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->assignMiddleware(function (MiddlewareBootstrap $middleware): void {
-        //
+        // 
     })
     ->assignExceptions(function (ExceptionBootstrap $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
