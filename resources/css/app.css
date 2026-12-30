@@ -1165,10 +1165,10 @@ input[type=submit]:hover {
 /*
  * USE: LAPTOP
  */
-@media (min-width: 1360px)
+@media (min-width: 1240px)
 {
 	.container {
-		width: 1350px;
+		width: 1240px;
 	}
 
 	header .container .menu a {
@@ -1212,10 +1212,10 @@ input[type=submit]:hover {
 }
 
 /* USE: MONITOR HD */
-@media (min-width: 1780px)
+@media (min-width: 1380px)
 {
 	.container {
-		width: 1760px;
+		width: 1380px;
 	}
 
 	header .brand svg {
