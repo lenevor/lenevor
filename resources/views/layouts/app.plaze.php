@@ -49,7 +49,8 @@
 					</svg>
 					<h1>{{ config('app.name') }}</h1>
 				</div>
-				<div class="menu">				
+				<div class="menu">
+				<@if (Route::has('login'))			
 					<@auth
 						<a href="{{ route('dashboard') }}">Dashboard</a>
 					<@else
@@ -58,7 +59,8 @@
 						<@if (Route::has('register'))
 							<a href="{{ route('register') }}">Register</a>
 						<@endif
-					<@endauth				
+					<@endauth
+				<@endif			
 				</div>
 			</div>
 		</header>
