@@ -1,5 +1,48 @@
 # Release Notes
 
+## [Version 0.9.3-alpha.9]
+
+Release Date: Dec 29, 2026
+
+**Next alpha release of Lenevor**
+
+### Added
+- [0.9.x] Added method for determine if all items pass the given truth test
+- Added variable original for saved the data of a json in `JsonResponse` class
+- Added new method for enable relationship autoloading for model
+- Added a comment for specify if not that authenticated the user in `ApplicationBootstrap` class
+- [0.9.x] Added new class for limiting access of user
+- Added singleton for `RateLimiter` class
+- Added singleton for `RateLimiter` class
+
+### Changed
+- [0.9.x] Changed variable 'env' the type object to array in `Application` class
+- [0.9.x] Convert the class in abstract and updated may methods in `Erostrine\Model` class
+- [0.9.x] Changed the protected modifier to public for the name variable in `Guards\SessionGuard` class
+- Changed the conditional of method fallback() by the isFallback variable in `BaseRouteCollection` class
+- Changed the name of the folder <<bundles>> by <<bundle>>
+
+### Created
+- [0.9.x] Created method for add the columns from the callback after the given column in `Dataprint` class
+- [0.9.x] Created new trait for transpiles authorizations of statements
+- [0.9.x] Created the 'CollectedBy' attribute for `Erostrine`
+- [0.9.x] Created the 'HasCollection' trait for model class
+- [0.9.x] Created language file 'es' in the validation
+- [0.9.x] Created new methods for validate the existence of an attribute value in `ValidatesAttributes` class
+- [0.9.x] Created new event for the lockout autentication
+
+### Updated
+- Update release 0.9.2 to 0.9.3
+
+### Removed
+- Removed the toBase() method and the type of method output in getDictionary() in `Erostrine\Collection` class
+
+### Fixed
+- [0.9.x] Fixed bug in the call of method $this->path() to $this->getPath() in `Paginator` class
+- [0.9.x] Fix bug the call 'ArrayIterator' class directly and changed $this->items->getIterator() in `AbstractPaginator` class
+- [0.9.x] Fix bug specifically in second parameter in push() and formated all class `Session\Store` class
+
+
 ## [Version 0.9.2-alpha.9]
 
 Release Date: Nov 08, 2026
@@ -721,7 +764,7 @@ Release Date: Jun 09, 2023
 
 ## [Version 0.8.4-alpha.8]
 
-Release Date: Abr 29, 2023
+Release Date: Apr 29, 2023
 
 **Next alpha release of Lenevor**
 
